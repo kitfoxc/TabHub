@@ -12,6 +12,8 @@
     --ink-active: #464646;
     --hover: #0001;
     color: var(--ink);
+    --ui-scale: 1;
+    --ui-border: calc(3.5px * var(--ui-scale));
 }
 :root[data-color="dark"] {
     --strip: #262626;
@@ -22,20 +24,20 @@
     --hover: #fff2;
 }
 
-.chrome svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.chrome svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 4; }
 .window-controls { display: none; }
 #pause { display: none; }
 
 /* Place the document strip beside the scene’s left-side content. */
 .chrome {
-    position: absolute; left: 24.267578%; right: .390625%; top: 10.503472%; height: 4.079861%;
-    display: flex; background: var(--strip); border-block: 1px solid var(--line);
+    position: absolute; left: 24.217578%; right: .30625%; top: 10.403472%; height: 4.179861%;
+    display: flex; background: var(--strip); border: var(--ui-border) solid var(--line);
 }
 #rail {
     zoom: var(--tab-scale, 1); flex: 1; align-items: stretch; gap: 0; font-size: 20px;
 }
 #tabs { align-items: stretch; overflow: clip; }
-.tab .face { box-shadow: inset -1px 0 var(--line); }
+.tab .face { box-shadow: inset -2px 0 var(--line); }
 .tab:is(.active, .was-active) .face { background: var(--panel); }
 
 /* Active tab text color */
@@ -50,7 +52,7 @@
 .icon-only .favicon { display: block; }
 .close, #new-tab { display: grid; align-self: center; place-items: center; padding: 0; }
 .close { flex: none; width: 28px; height: 26px; margin-right: 10px; opacity: .75; border-radius: 2px; }
-.close svg { width: 12px; height: 12px; stroke-width: 4; }
+.close svg { width: 16px; height: 16px; stroke-width: 4; }
 #new-tab { flex: none; width: 32px; height: 100%; opacity: .72; }
 #new-tab:disabled { opacity: .3; }
 footer {
